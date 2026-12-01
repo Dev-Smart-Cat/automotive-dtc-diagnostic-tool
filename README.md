@@ -216,13 +216,11 @@ Restore the data inside the container
 docker exec dtc-form-automation-db-1 pg_restore -U postgres -d prescreen_diag_data_api -v /dump.dump
 ```
 
-### Updating the application
+### Updating the application and the DATABASE
 
-Run the application before the database set up
-```bash
-docker build -t automotive-tool:v1 .
-docker run -p 8502:8502 automotive-tool:v1
-```
+**DB Updating: **
+**- Do not run the 3 next commands if the Database was not updated.**
+**- Run the next 3 commands only and only if the database was updated.**
 
 - Make the changes on the application and run the following commands:
 Export local database to a file by running the following command ON
@@ -247,6 +245,21 @@ docker exec dtc-form-automation-db-1 pg_restore -U postgres -d prescreen_diag_da
 **Make sure utils.py has import psycopg as pg to run docker build -t...**
 ```bash
 docker build -t automotive-tool:vNumber .
+```
+
+**List all the stopped and running containers**
+```bash
+docker ps -a
+```
+
+**Stop running containers before execute docker run -p...**
+```bash
+docker stop <old-app-container>
+```
+
+**Remove the old app container**
+```bash
+docker rm <old-app-container>
 ```
 
 **HOST_NAME=host.docker.internal**: change the host name to **host.docker.internal** 
